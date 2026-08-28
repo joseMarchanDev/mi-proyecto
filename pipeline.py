@@ -13,11 +13,16 @@ def calcular_iva(precio, tasa=0.21):
     """Calcula el IVA de un precio."""
     return precio * tasa
 
+def aplicar_descuento(precio, descuento=0.1):
+    """Aplica un descuento a un precio."""
+    return precio * (1 - descuento)
+
 def calcular_total(datos, con_iva=True):
     """Calcula el total de ventas."""
     total = sum(item["precio"] * item["cantidad"] for item in datos)
     if con_iva:
         total += calcular_iva(total)
+    total = aplicar_descuento(total)
     return total
 
 if __name__ == "__main__":
