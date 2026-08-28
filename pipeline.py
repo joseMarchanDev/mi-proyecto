@@ -9,9 +9,15 @@ def extraer_datos():
     ]
     return datos
 
-def calcular_total(datos):
+def calcular_iva(precio, tasa=0.21):
+    """Calcula el IVA de un precio."""
+    return precio * tasa
+
+def calcular_total(datos, con_iva=True):
     """Calcula el total de ventas."""
     total = sum(item["precio"] * item["cantidad"] for item in datos)
+    if con_iva:
+        total += calcular_iva(total)
     return total
 
 if __name__ == "__main__":
